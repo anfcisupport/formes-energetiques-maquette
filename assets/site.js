@@ -196,7 +196,6 @@
       <div class="products">${featured.map(card).join("")}</div>
     </div></section>
 
-    ${reassuranceBand}
 
     <section class="section"><div class="wrap">
       <div class="section-head"><div><div class="eyebrow">Nos univers</div><h2>Explorer par catégorie</h2></div></div>
