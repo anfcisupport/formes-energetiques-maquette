@@ -112,7 +112,7 @@
   <div class="topbar"><div class="wrap">
     <a class="phone" href="tel:+33682893829">${I.phone}06 82 89 38 29</a>
     <span class="topbar__tag">Formes Énergétiques – Piliers Djed et Solides de Platon</span>
-    <nav><a href="index.html">${I.home}Accueil</a><a href="mon-compte.html">${I.user}Mon compte</a><a href="panier.html" class="js-open-cart">${I.bag}Panier</a></nav>
+    <nav><a href="mon-compte.html">${I.user}Mon compte</a><a href="panier.html" class="js-open-cart">${I.bag}Panier</a></nav>
   </div></div>
   <header class="header"><div class="wrap">
     <button class="burger" aria-label="Menu">${I.menu}</button>
