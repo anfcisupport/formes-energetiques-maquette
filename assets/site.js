@@ -134,8 +134,7 @@
         <div class="hours"><div><span>Lundi – vendredi</span><span>9h – 18h</span></div><div><span>Samedi</span><span>9h – 12h</span></div><div><span>Dimanche</span><span>Fermé</span></div></div>
       </div>
       <div><h4>Catégories</h4><ul>${Object.entries(CATS).map(([k, c]) => `<li><a href="categorie.html?c=${k}">${c.name}</a></li>`).join("")}</ul></div>
-      <div><h4>Informations</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGU / CGV</a></li><li><a href="#">Données personnelles</a></li><li><a href="#">Passer commande</a></li></ul>
-        <h4 style="margin-top:24px">Paiements sécurisés</h4><div class="pay-logos"><span>CB</span><span>VISA</span><span>PayPal</span></div></div>
+      <div><h4>Informations</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGU / CGV</a></li><li><a href="#">Données personnelles</a></li><li><a href="#">Passer commande</a></li><li><a href="#">Paiements sécurisés</a></li></ul></div>
       <div><h4>À propos</h4><ul><li><a href="a-propos-djed.html">Le Djed vu par l'asso AGAV</a></li><li><a href="#">Les Solides de Platon par Formes Énergétiques AGAV</a></li><li><a href="#">Mon parcours</a></li><li><a href="#">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>Asso AGAV – Formes Énergétiques</li><li>Lorem ipsum, 30000 Ville</li><li><a href="tel:+33682893829">06 82 89 38 29</a></li><li><a href="#">contact@formes-energetiques.fr</a></li></ul>
         <a class="btn btn--primary" href="#" style="margin-top:16px;padding:10px 20px">Nous écrire</a></div>
