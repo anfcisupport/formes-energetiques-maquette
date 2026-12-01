@@ -118,9 +118,7 @@
     <button class="burger" aria-label="Menu">${I.menu}</button>
     <a class="logo" href="index.html"><img src="img/logo.png" alt="Formes Énergétiques – la boutique AGAV" width="310" height="88"></a>
     <nav class="mainnav">
-      <a href="categorie.html?c=djed" class="${activeCat === "djed" ? "is-active" : ""}">Djed</a>
-      <a href="categorie.html?c=solides-de-platon" class="${activeCat === "solides-de-platon" ? "is-active" : ""}">Solides de Platon</a>
-      <a href="categorie.html?c=stages" class="${activeCat === "stages" ? "is-active" : ""}">Stages</a>
+      ${Object.entries(CATS).map(([k, c]) => `<a href="categorie.html?c=${k}" class="${activeCat === k ? "is-active" : ""}">${c.name}</a>`).join("")}
     </nav>
     <form class="search" action="categorie.html"><input name="q" type="search" placeholder="Rechercher un produit…" value="${(params.get("q") || "").replace(/"/g, "")}"><button aria-label="Rechercher">${I.search}</button></form>
     <a class="icon-btn js-open-cart" href="panier.html" aria-label="Panier">${I.bag}<span class="cart-count">0</span><span class="hide-sm">Panier</span></a>

@@ -364,3 +364,11 @@ p{margin:0 0 1em}
 .une-card:hover .une-card__img img{transform:scale(1.06)}
 @media (max-width:860px){.une__grid{grid-template-columns:1fr}.une-card{min-height:0;padding:26px}}
 @media (max-width:480px){.une-card{grid-template-columns:1fr}.une-card__img{width:130px;order:-1;justify-self:start}}
+
+/* Menu à 5 entrées : en-tête sur deux lignes (logo/recherche/panier, puis menu) */
+@media (min-width:861px){
+  .header .wrap{flex-wrap:wrap;row-gap:0;padding-top:14px}
+  .logo{margin-right:auto}
+  .mainnav{order:5;width:100%;justify-content:center;gap:40px;margin:10px 0 0;border-top:1px solid var(--line)}
+  .mainnav a{padding:14px 0 12px;border-bottom-width:2px}
+}
