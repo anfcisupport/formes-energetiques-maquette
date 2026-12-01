@@ -130,13 +130,12 @@
     <div class="wrap footer__cols">
       <div class="footer__brand">
         <img src="img/logo.png" alt="Formes Énergétiques" width="310" height="88">
-        <p>${LOREM.slice(0, 120)}…</p>
+        <ul class="footer__contact"><li>Asso AGAV – Formes Énergétiques</li><li>Lorem ipsum, 30000 Ville</li><li><a href="tel:+33682893829">06 82 89 38 29</a></li></ul>
+        <a class="btn btn--primary" href="#" style="margin-top:16px;padding:10px 20px">Nous écrire</a>
       </div>
       <div><h4>Catégories</h4><ul>${Object.entries(CATS).map(([k, c]) => `<li><a href="categorie.html?c=${k}">${c.name}</a></li>`).join("")}</ul></div>
       <div><h4>Informations</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGU / CGV</a></li><li><a href="#">Données personnelles</a></li><li><a href="#">Passer commande</a></li><li><a href="#">Paiements sécurisés</a></li></ul></div>
       <div><h4>À propos</h4><ul><li><a href="a-propos-djed.html">Le Djed vu par l'asso AGAV</a></li><li><a href="#">Les Solides de Platon par Formes Énergétiques AGAV</a></li><li><a href="#">Mon parcours</a></li><li><a href="#">Contact</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>Asso AGAV – Formes Énergétiques</li><li>Lorem ipsum, 30000 Ville</li><li><a href="tel:+33682893829">06 82 89 38 29</a></li><li><a href="#">contact@formes-energetiques.fr</a></li></ul>
-        <a class="btn btn--primary" href="#" style="margin-top:16px;padding:10px 20px">Nous écrire</a></div>
     </div>
     <div class="footer__bottom"><div class="wrap"><span>© ${new Date().getFullYear()} Formes Énergétiques – Asso AGAV</span><span>${I.lock.replace("<svg", '<svg width="14" height="14" style="vertical-align:-2px;margin-right:6px"')}Paiement 100 % sécurisé</span></div></div>
   </footer>`;
