@@ -372,3 +372,13 @@ p{margin:0 0 1em}
   .mainnav{order:5;width:100%;justify-content:center;gap:40px;margin:10px 0 0;border-top:1px solid var(--line)}
   .mainnav a{padding:14px 0 12px;border-bottom-width:2px}
 }
+
+/* Panier retiré de l'en-tête : menu sur la même ligne que logo et recherche dès 1180 px */
+@media (min-width:1180px){
+  .header .wrap{flex-wrap:nowrap;padding-top:0;gap:24px}
+  .logo{margin-right:0}
+  .mainnav{order:0;width:auto;margin:0 auto;border-top:0;gap:26px}
+  .mainnav a{font-size:.78rem;letter-spacing:.1em;padding:6px 0;white-space:nowrap}
+  .search{flex:0 1 240px}
+}
+@media (max-width:860px){.header .wrap{padding-right:16px}.search{order:4}}

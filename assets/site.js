@@ -121,7 +121,6 @@
       ${Object.entries(CATS).map(([k, c]) => `<a href="categorie.html?c=${k}" class="${activeCat === k ? "is-active" : ""}">${c.name}</a>`).join("")}
     </nav>
     <form class="search" action="categorie.html"><input name="q" type="search" placeholder="Rechercher un produit…" value="${(params.get("q") || "").replace(/"/g, "")}"><button aria-label="Rechercher">${I.search}</button></form>
-    <a class="icon-btn js-open-cart" href="panier.html" aria-label="Panier">${I.bag}<span class="cart-count">0</span><span class="hide-sm">Panier</span></a>
   </div></header>`;
 
   const footer = `
