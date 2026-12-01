@@ -136,7 +136,7 @@
       <div><h4>Catégories</h4><ul>${Object.entries(CATS).map(([k, c]) => `<li><a href="categorie.html?c=${k}">${c.name}</a></li>`).join("")}</ul></div>
       <div><h4>Informations</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGU / CGV</a></li><li><a href="#">Données personnelles</a></li><li><a href="#">Passer commande</a></li></ul>
         <h4 style="margin-top:24px">Paiements sécurisés</h4><div class="pay-logos"><span>CB</span><span>VISA</span><span>PayPal</span></div></div>
-      <div><h4>À propos</h4><ul><li><a href="#">Le Djed vu par l'asso AGAV</a></li><li><a href="#">Les Solides de Platon par Formes Énergétiques</a></li></ul></div>
+      <div><h4>À propos</h4><ul><li><a href="a-propos-djed.html">Le Djed vu par l'asso AGAV</a></li><li><a href="#">Les Solides de Platon par Formes Énergétiques AGAV</a></li><li><a href="#">Mon parcours</a></li><li><a href="#">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li>Asso AGAV – Formes Énergétiques</li><li>Lorem ipsum, 30000 Ville</li><li><a href="tel:+33682893829">06 82 89 38 29</a></li><li><a href="#">contact@formes-energetiques.fr</a></li></ul>
         <a class="btn btn--primary" href="#" style="margin-top:16px;padding:10px 20px">Nous écrire</a></div>
     </div>
@@ -386,5 +386,64 @@
     </div>`;
   }
 
-  ({ home: renderHome, categorie: renderCategory, produit: renderProduct, panier: renderCart, compte: renderAccount })[page]?.();
+
+  /* ---------- Page : à propos (Le Djed vu par l'asso AGAV) ---------- */
+  function renderAbout() {
+    const djed = PRODUCTS.filter(p => p.cats.includes("djed"));
+    document.getElementById("main").innerHTML = `
+    <section class="ab-hero"><div class="wrap ab-hero__grid">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span>À propos<span>/</span>Le Djed vu par l'asso AGAV</div>
+        <div class="eyebrow" style="margin-top:28px">À propos · Asso AGAV</div>
+        <h1>Le Djed, colonne de stabilité</h1>
+        <p class="ab-lead">Symbole millénaire venu d'Égypte, le pilier Djed est au cœur du travail de l'association. ${LOREM.slice(0, 120)}…</p>
+        <div class="ab-meta"><span>Lecture 4 min</span><span>Asso AGAV – Formes Énergétiques</span></div>
+      </div>
+      <figure class="ab-arch"><img src="img/djed-paysage.jpg" alt="Pilier Djed en aluminium posé sur un muret face aux cyprès"></figure>
+    </div></section>
+
+    <section class="ab-section"><div class="wrap ab-prose">
+      <p class="ab-drop">${LOREM} ${LOREM2}</p>
+      <p>${LOREM2} ${LOREM.slice(0, 150)}…</p>
+    </div></section>
+
+    <section class="ab-section ab-section--soft"><div class="wrap ab-split">
+      <figure class="ab-photo"><img src="img/stage-djed.jpg" alt="Pilier Djed devant un bas-relief égyptien" loading="lazy"><figcaption>Le Djed, tel qu'il apparaît sur les bas-reliefs de Dendérah.</figcaption></figure>
+      <div><div class="eyebrow">01 · Les origines</div><h2>Un symbole venu de l'Égypte ancienne</h2><p>${LOREM}</p><p>${LOREM2}</p></div>
+    </div></section>
+
+    <section class="ab-quote"><div class="wrap">
+      <blockquote>« Lorem ipsum dolor sit amet, consectetur adipiscing elit : le Djed ne se regarde pas, il se ressent. »<cite>— Lorem Ipsum, fondateur de l'asso AGAV</cite></blockquote>
+    </div></section>
+
+    <section class="ab-section"><div class="wrap ab-split ab-split--rev">
+      <div><div class="eyebrow">02 · Notre approche</div><h2>Usiné en France, pensé pour les lieux de vie</h2><p>${LOREM}</p>
+        <ul class="ab-list"><li><strong>Proportions</strong> ${LOREM.slice(0, 70)}…</li><li><strong>Matières</strong> ${LOREM.slice(0, 70)}…</li><li><strong>Fabrication</strong> ${LOREM.slice(0, 70)}…</li></ul></div>
+      <figure class="ab-photo ab-photo--tall"><img src="img/pilier-djed-t16-pour-les-lieux-de-vie.jpg" alt="Pilier Djed T16 en laiton poli" loading="lazy"></figure>
+    </div></section>
+
+    <section class="ab-range"><div class="wrap">
+      <div class="eyebrow">03 · La gamme</div><h2>Du T3.2 au T3.69 : une famille de pendentifs</h2>
+      <p class="muted" style="max-width:640px">${LOREM.slice(0, 160)}…</p>
+      <figure><img src="img/bandeau-djed.jpg" alt="Sept pendentifs Djed, des tailles 3.2 à 3.69" loading="lazy"></figure>
+    </div></section>
+
+    <section class="ab-section"><div class="wrap">
+      <div class="ab-pillars">
+        ${[["Stabilité", "Ancrer un lieu, une personne."], ["Circulation", "Laisser l'énergie se déployer."], ["Harmonie", "Rééquilibrer les espaces de vie."]].map((x, i) => `<div><span class="ab-num">0${i + 1}</span><h3>${x[0]}</h3><p><em>${x[1]}</em> ${LOREM.slice(0, 110)}…</p></div>`).join("")}
+      </div>
+    </div></section>
+
+    <section class="ab-section ab-section--soft"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">La collection</div><h2>Les Djed de la boutique</h2></div><a class="link-arrow" href="categorie.html?c=djed">Voir tous les Djed</a></div>
+      <div class="products">${djed.map(card).join("")}</div>
+    </div></section>
+
+    <section class="ab-cta"><div class="wrap">
+      <div><h2>Une question sur le Djed ?</h2><p>${LOREM.slice(0, 100)}…</p></div>
+      <div class="ab-cta__btns"><a class="btn btn--primary" href="categorie.html?c=stages">Participer à un stage</a><a class="btn btn--ghost" href="tel:+33682893829" style="color:#fff">06 82 89 38 29</a></div>
+    </div></section>`;
+  }
+
+  ({ apropos: renderAbout, home: renderHome, categorie: renderCategory, produit: renderProduct, panier: renderCart, compte: renderAccount })[page]?.();
 })();
