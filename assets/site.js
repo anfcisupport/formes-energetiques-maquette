@@ -191,6 +191,11 @@
       </a>`).join("")}
     </div></section>
 
+    <section class="section section--soft section--pop"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">La boutique</div><h2>Produits populaires</h2></div><a class="link-arrow" href="categorie.html">Tous les produits</a></div>
+      <div class="products">${featured.map(card).join("")}</div>
+    </div></section>
+
     ${reassuranceBand}
 
     <section class="section"><div class="wrap">
@@ -198,10 +203,6 @@
       <div class="cats">${Object.entries(CATS).map(([k, c]) => `<a class="cat" href="categorie.html?c=${k}"><img src="${c.img}" alt="" loading="lazy"><span>${c.name}<small>${PRODUCTS.filter(p => p.cats.includes(k)).length} produits</small></span></a>`).join("")}</div>
     </div></section>
 
-    <section class="section section--soft"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">La boutique</div><h2>Produits populaires</h2></div><a class="link-arrow" href="categorie.html">Tous les produits</a></div>
-      <div class="products">${featured.map(card).join("")}</div>
-    </div></section>
 
 
     <section class="section section--soft"><div class="wrap seo">
