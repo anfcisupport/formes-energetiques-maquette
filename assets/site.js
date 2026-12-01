@@ -182,23 +182,20 @@
 
   /* ---------- Page : accueil ---------- */
   function renderHome() {
-    const slides = [
-      { eyebrow: "Solides de Platon", title: "Le DodéCône", text: "Se connecter à la source de l'origine et harmoniser les champs d'énergie des sons. " + LOREM.slice(0, 70) + "…", img: "img/dodecone-t120-le-8eme-chakra.jpg", bg: "radial-gradient(circle at 75% 50%, rgba(87,207,202,.35), transparent 45%), linear-gradient(120deg,#0f1d24,#173a40)", link: "produit.html?p=dodecone-t120", cta: "À expérimenter" },
-      { eyebrow: "Pendentifs & piliers", title: "Le pilier Djed", text: "Symbole de stabilité depuis l'Égypte ancienne. " + LOREM.slice(0, 90) + "…", img: "img/pendentif-pilier-djed-t369-plaque-or.jpg", bg: "radial-gradient(circle at 75% 50%, rgba(201,165,74,.35), transparent 45%), linear-gradient(120deg,#1b1a17,#3a3226)", link: "categorie.html?c=djed", cta: "Découvrir la collection" },
-      { eyebrow: "Stages 2027", title: "Apprendre les formes", text: "Deux journées pour comprendre et ressentir les Solides de Platon. " + LOREM.slice(0, 60) + "…", img: "img/stage-solides.jpg", bg: "radial-gradient(circle at 75% 50%, rgba(87,207,202,.3), transparent 45%), linear-gradient(120deg,#22262c,#363a42)", link: "categorie.html?c=stages", cta: "Voir les dates" },
+    const une = [
+      { eyebrow: "Pendentifs & piliers", title: "Le pilier Djed", text: "Symbole de stabilité depuis l'Égypte ancienne. " + LOREM.slice(0, 60) + "…", img: "img/pilier-djed-t16-pour-les-lieux-de-vie.jpg", bg: "linear-gradient(120deg,#1b1a17,#3a3226)", glow: "rgba(201,165,74,.35)", link: "categorie.html?c=djed", cta: "Découvrir les Djed" },
+      { eyebrow: "Pièce d'exception", title: "Le DodéCône", text: "Se connecter à la source de l'origine, harmoniser les champs d'énergie des sons. " + LOREM.slice(0, 30) + "…", img: "img/dodecone-t120-le-8eme-chakra.jpg", bg: "linear-gradient(120deg,#0f1d24,#173a40)", glow: "rgba(87,207,202,.35)", link: "produit.html?p=dodecone-t120", cta: "À expérimenter" },
+      { eyebrow: "Géométrie sacrée", title: "Les Solides de Platon", text: "Les cinq formes fondamentales, fabriquées par nos soins. " + LOREM.slice(0, 50) + "…", img: "img/lampe-dodecaedre-couleur-changeante.jpg", bg: "linear-gradient(120deg,#22262c,#363a42)", glow: "rgba(87,207,202,.3)", link: "categorie.html?c=solides-de-platon", cta: "Voir la collection" },
+      { eyebrow: "Stages 2027", title: "Nos stages", text: "Deux journées pour comprendre et ressentir les formes. " + LOREM.slice(0, 50) + "…", img: "img/stage-solides.jpg", bg: "linear-gradient(120deg,#123332,#2c8f8a)", glow: "rgba(255,255,255,.18)", link: "categorie.html?c=stages", cta: "Voir les dates" },
     ];
     const featured = ["pilier-djed-t16", "pendentif-djed-t369", "dodecone-t120", "pendentif-dodecone-t24", "lampe-dodecaedre", "dode-harmo-atmospherique", "duo-compteur-electrique", "dodecaedre-666"].map(bySlug);
     document.getElementById("main").innerHTML = `
-    <section class="slider" aria-label="À la une">
-      <div class="slides">${slides.map(s => `
-        <div class="slide"><div class="slide__bg" style="background:${s.bg}"></div>
-          <div class="wrap"><div><div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2><p>${s.text}</p><a class="btn btn--primary" href="${s.link}">${s.cta}</a></div>
-          <div class="slide__img"><img src="${s.img}" alt=""></div></div></div>`).join("")}
-      </div>
-      <button class="slider__arrow slider__arrow--prev" aria-label="Précédent">${I.left}</button>
-      <button class="slider__arrow slider__arrow--next" aria-label="Suivant">${I.right}</button>
-      <div class="slider__dots">${slides.map((_, i) => `<button aria-label="Diapositive ${i + 1}"></button>`).join("")}</div>
-    </section>
+    <section class="une" aria-label="À la une"><div class="wrap une__grid">${une.map((u, i) => `
+      <a class="une-card" href="${u.link}" style="--bg:${u.bg};--glow:${u.glow}">
+        <div class="une-card__txt"><div class="eyebrow">${u.eyebrow}</div><h2>${u.title}</h2><p>${u.text}</p><span class="btn btn--primary">${u.cta}</span></div>
+        <div class="une-card__img"><img src="${u.img}" alt="" ${i > 1 ? 'loading="lazy"' : ""}></div>
+      </a>`).join("")}
+    </div></section>
 
     ${reassuranceBand}
 
@@ -212,25 +209,11 @@
       <div class="products">${featured.map(card).join("")}</div>
     </div></section>
 
-    <section class="section"><div class="wrap">
-      <div class="banner"><div class="banner__txt"><div class="eyebrow" style="color:var(--teal)">Stages & ateliers</div><h2>Ressentir les formes, ensemble</h2><p>${LOREM}</p><a class="btn btn--primary" href="categorie.html?c=stages">Réserver un stage</a></div>
-      <div class="banner__img" style="background-image:url(img/stage-solides.jpg)"></div></div>
-    </div></section>
 
     <section class="section section--soft"><div class="wrap seo">
       <div><div class="eyebrow">Formes Énergétiques</div><h2>Piliers Djed et Solides de Platon, fabriqués en France</h2><p>${LOREM}</p></div>
       <div><p>${LOREM2}</p><p>${LOREM}</p><a class="link-arrow" href="#">En savoir plus sur l'asso AGAV</a></div>
     </div></section>`;
-    initSlider();
-  }
-  function initSlider() {
-    const track = document.querySelector(".slides"), dots = [...document.querySelectorAll(".slider__dots button")];
-    let i = 0, timer;
-    const go = n => { i = (n + dots.length) % dots.length; track.style.transform = `translateX(-${i * 100}%)`; dots.forEach((d, k) => d.classList.toggle("is-active", k === i)); clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); };
-    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
-    document.querySelector(".slider__arrow--prev").onclick = () => go(i - 1);
-    document.querySelector(".slider__arrow--next").onclick = () => go(i + 1);
-    go(0);
   }
 
   /* ---------- Page : catégorie / recherche ---------- */
