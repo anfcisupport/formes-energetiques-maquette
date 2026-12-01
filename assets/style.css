@@ -433,3 +433,5 @@ p{margin:0 0 1em}
   .ab-range img{min-width:760px}
   .ab-section .products{grid-template-columns:repeat(2,1fr)}
 }
+
+.product-card__title{margin-top:14px}

@@ -160,7 +160,6 @@
 
   /* ---------- Composants ---------- */
   function card(p) {
-    const cat = CATS[p.cats[0]].name;
     const varies = p.attrs.length;
     return `<article class="product-card">
       <a class="product-card__img" href="produit.html?p=${p.slug}">
@@ -169,7 +168,6 @@
         ${p.stage ? `<span class="badge badge--teal">Stage</span>` : ""}
         <span class="product-card__quick"><span class="btn btn--dark btn--block">${varies ? "Choisir les options" : "Ajouter au panier"}</span></span>
       </a>
-      <div class="product-card__cat">${cat}</div>
       <a class="product-card__title" href="produit.html?p=${p.slug}">${p.name}</a>
       <div class="price">${varies && !p.stage ? "<small>à partir de </small>" : ""}${euro(p.price)}</div>
     </article>`;
