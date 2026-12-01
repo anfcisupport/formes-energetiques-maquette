@@ -439,3 +439,8 @@ p{margin:0 0 1em}
 .section--pop{padding-top:56px}
 .mini-reas div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .mini-reas svg{margin:0}
+
+/* Réassurance à 4 éléments */
+.footer__reas .wrap{grid-template-columns:repeat(4,1fr)}
+.mini-reas{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.footer__reas .wrap,.mini-reas{grid-template-columns:repeat(2,1fr);row-gap:26px}}

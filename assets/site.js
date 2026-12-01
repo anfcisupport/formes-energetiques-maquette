@@ -61,6 +61,7 @@
   const REAS = [
     [I.fr, "Produits 100 % français", "Réalisés par nos soins"],
     [I.chat, "Service client en ligne", "06 82 89 38 29"],
+    [I.lock, "Paiements 100 % sécurisés", "CB, Visa, PayPal"],
     [I.truck, "Livraison rapide", "Et suivi de colis"],
   ];
 
