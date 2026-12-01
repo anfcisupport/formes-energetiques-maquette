@@ -131,8 +131,6 @@
       <div class="footer__brand">
         <img src="img/logo.png" alt="Formes Énergétiques" width="310" height="88">
         <p>${LOREM.slice(0, 120)}…</p>
-        <h4 style="margin-top:22px">Horaires</h4>
-        <div class="hours"><div><span>Lundi – vendredi</span><span>9h – 18h</span></div><div><span>Samedi</span><span>9h – 12h</span></div><div><span>Dimanche</span><span>Fermé</span></div></div>
       </div>
       <div><h4>Catégories</h4><ul>${Object.entries(CATS).map(([k, c]) => `<li><a href="categorie.html?c=${k}">${c.name}</a></li>`).join("")}</ul></div>
       <div><h4>Informations</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGU / CGV</a></li><li><a href="#">Données personnelles</a></li><li><a href="#">Passer commande</a></li><li><a href="#">Paiements sécurisés</a></li></ul></div>
