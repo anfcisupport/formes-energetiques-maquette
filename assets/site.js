@@ -61,7 +61,7 @@
   const REAS = [
     [I.fr, "Produits 100 % français", "Réalisés par nos soins"],
     [I.chat, "Service client en ligne", "06 82 89 38 29"],
-    [I.lock, "Paiements 100 % sécurisés", "CB, Visa, PayPal"],
+    [I.lock, "Paiements 100 % sécurisés", "Stripe & PayPal"],
     [I.truck, "Livraison rapide", "Et suivi de colis"],
   ];
 
@@ -302,7 +302,7 @@
         <div class="carrier"><strong>Colissimo suivi</strong><span class="muted">48 h – 72 h · à partir de 6,90 €</span></div>
         <div class="carrier"><strong>Mondial Relay</strong><span class="muted">3 – 5 jours · à partir de 4,90 €</span></div>
         <div class="carrier"><strong>Retrait sur place</strong><span class="muted">Sur rendez-vous · gratuit</span></div></div></div>
-      <div class="tabs__panel"><p>Paiement 100 % sécurisé. ${LOREM.slice(0, 110)}…</p><div class="pay-logos"><span>CB</span><span>VISA</span><span>MASTERCARD</span><span>PayPal</span><span>Virement</span><span>Chèque</span></div></div>
+      <div class="tabs__panel"><p>Paiement 100 % sécurisé. ${LOREM.slice(0, 110)}…</p><div class="pay-logos"><span>Stripe</span><span>PayPal</span></div></div>
     </div>
 
     <section class="section"><div class="wrap">
