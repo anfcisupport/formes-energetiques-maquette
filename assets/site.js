@@ -79,7 +79,20 @@
     const line = cart.find(l => l.key === key);
     if (line) line.qty += qty; else cart.push({ key, slug, qty, opts: opts || {} });
     store.set(cart);
-    toast(`« ${bySlug(slug).name} » a été ajouté à votre panier.`);
+    openSideCart();
+  }
+  function openSideCart() {
+    const cart = store.get();
+    const sub = cart.reduce((a, l) => a + bySlug(l.slug).price * l.qty, 0);
+    const left = Math.max(0, 150 - sub);
+    document.querySelector(".sidecart__body").innerHTML = cart.length ? cart.map((l, i) => { const p = bySlug(l.slug); return `
+      <div class="sc-item"><img src="img/${p.img}" alt=""><div><a href="produit.html?p=${p.slug}">${p.name}</a>${Object.entries(l.opts).map(([k, v]) => `<small>${k} : ${v}</small>`).join("")}<small>Qté : ${l.qty} × ${euro(p.price)}</small></div>
+      <button class="remove" data-sc-rm="${i}" aria-label="Retirer">×</button></div>`; }).join("") : '<p class="muted" style="text-align:center;padding:40px 0">Votre panier est vide.</p>';
+    document.querySelector(".sidecart__ship").innerHTML = left ? `Plus que <strong>${euro(left)}</strong> pour la livraison offerte` : "<strong>Livraison offerte !</strong>";
+    document.querySelector(".sidecart__bar i").style.width = Math.min(100, sub / 1.5) + "%";
+    document.querySelector(".sidecart__total").textContent = euro(sub);
+    document.querySelectorAll("[data-sc-rm]").forEach(b => b.onclick = () => { const c = store.get(); c.splice(b.dataset.scRm, 1); store.set(c); openSideCart(); if (page === "panier") renderCart(); });
+    document.body.classList.add("sc-open");
   }
   function toast(msg) {
     let t = document.querySelector(".toast");
@@ -97,8 +110,9 @@
   const header = `
   <div class="mock-note">Maquette de présentation — textes provisoires, non contractuels</div>
   <div class="topbar"><div class="wrap">
-    <nav><a href="index.html">${I.home}Accueil</a><a href="mon-compte.html">${I.user}Mon compte</a></nav>
-    <a class="phone" href="tel:+33682893829">${I.phone}Une question ? 06 82 89 38 29</a>
+    <a class="phone" href="tel:+33682893829">${I.phone}06 82 89 38 29</a>
+    <span class="topbar__tag">Formes Énergétiques – Piliers Djed et Solides de Platon</span>
+    <nav><a href="index.html">${I.home}Accueil</a><a href="mon-compte.html">${I.user}Mon compte</a><a href="panier.html" class="js-open-cart">${I.bag}Panier</a></nav>
   </div></div>
   <header class="header"><div class="wrap">
     <button class="burger" aria-label="Menu">${I.menu}</button>
@@ -109,12 +123,12 @@
       <a href="categorie.html?c=stages" class="${activeCat === "stages" ? "is-active" : ""}">Stages</a>
     </nav>
     <form class="search" action="categorie.html"><input name="q" type="search" placeholder="Rechercher un produit…" value="${(params.get("q") || "").replace(/"/g, "")}"><button aria-label="Rechercher">${I.search}</button></form>
-    <a class="icon-btn" href="panier.html" aria-label="Panier">${I.bag}<span class="cart-count">0</span><span class="hide-sm">Panier</span></a>
+    <a class="icon-btn js-open-cart" href="panier.html" aria-label="Panier">${I.bag}<span class="cart-count">0</span><span class="hide-sm">Panier</span></a>
   </div></header>`;
 
   const footer = `
   <footer class="footer">
-    <div class="footer__reas"><div class="wrap">${REAS.map(r => `<div>${r[0]}<span>${r[1]}<br><span style="color:#b9bec4;font-weight:500;text-transform:none;letter-spacing:0">${r[2]}</span></span></div>`).join("")}</div></div>
+    <div class="footer__reas"><div class="wrap">${REAS.map(r => `<div>${r[0]}<strong>${r[1]}</strong><span>${r[2]}</span></div>`).join("")}</div></div>
     <div class="wrap footer__cols">
       <div class="footer__brand">
         <img src="img/logo.png" alt="Formes Énergétiques" width="310" height="88">
@@ -133,7 +147,18 @@
   </footer>`;
 
   document.getElementById("site-header").innerHTML = header;
-  document.getElementById("site-footer").innerHTML = footer;
+  document.getElementById("site-footer").innerHTML = footer + `
+  <button class="sc-fab js-open-cart" aria-label="Ouvrir le panier">${I.bag}<span class="cart-count">0</span></button>
+  <div class="sc-overlay"></div>
+  <aside class="sidecart" aria-label="Panier"><header><strong>Votre panier</strong><button class="sc-close" aria-label="Fermer">×</button></header>
+    <div class="sidecart__free"><span class="sidecart__ship"></span><div class="sidecart__bar"><i></i></div></div>
+    <div class="sidecart__body"></div>
+    <footer><div class="row"><span>Sous-total</span><strong class="sidecart__total"></strong></div>
+      <a class="btn btn--ghost btn--block" href="panier.html">Voir le panier</a>
+      <a class="btn btn--dark btn--block" href="panier.html">Commander</a>
+      <button class="paypal-btn" type="button">Payer avec <b>Pay<span>Pal</span></b></button></footer></aside>`;
+  document.querySelectorAll(".js-open-cart").forEach(a => a.addEventListener("click", e => { if (page === "panier") return; e.preventDefault(); openSideCart(); }));
+  document.querySelector(".sc-close").onclick = document.querySelector(".sc-overlay").onclick = () => document.body.classList.remove("sc-open");
   document.querySelector(".burger").addEventListener("click", () => document.querySelector(".mainnav").classList.toggle("is-open"));
   updateCount();
 
@@ -221,24 +246,28 @@
     </div></section>
     <div class="wrap shop">
       <aside class="sidebar">
-        <div class="widget"><h3>Catégories</h3><ul>
-          <li><a href="categorie.html" class="${!c ? "is-active" : ""}">Tous les produits <span class="muted">${PRODUCTS.length}</span></a></li>
-          ${Object.entries(CATS).map(([k, v]) => `<li><a href="categorie.html?c=${k}" class="${c === k ? "is-active" : ""}">${v.name} <span class="muted">${PRODUCTS.filter(p => p.cats.includes(k)).length}</span></a></li>`).join("")}
-        </ul></div>
-        <div class="widget"><h3>Filtrer par prix</h3><div class="range"><span>0 €</span><input type="range" min="0" max="1600" value="1600"><span>1 600 €</span></div></div>
-        <div class="widget"><h3>Finition</h3><label><input type="checkbox"> Laiton</label><label><input type="checkbox"> Plaqué or</label><label><input type="checkbox"> Aluminium</label><label><input type="checkbox"> Impression 3D</label></div>
-        <div class="widget" style="border:0"><h3>Besoin d'un conseil ?</h3><p class="muted" style="font-size:.88rem">${LOREM.slice(0, 90)}…</p><a class="btn btn--primary" href="tel:+33682893829">06 82 89 38 29</a></div>
+        <div class="widget"><h3>Prix</h3><input class="price-range" type="range" min="0" max="1600" value="1600">
+          <div class="price-inputs"><input value="0" aria-label="Prix min"><span>–</span><input value="1600" aria-label="Prix max"><span>€</span></div></div>
+        <div class="widget"><h3>Catégorie</h3>
+          ${Object.entries(CATS).map(([k, v]) => `<label><input type="checkbox" data-cat="${k}" ${c === k ? "checked" : ""}> ${v.name} <span class="muted">(${PRODUCTS.filter(p => p.cats.includes(k)).length})</span></label>`).join("")}</div>
+        <div class="widget"><h3>Trier par</h3><select class="select sort" style="width:100%"><option>Par défaut</option><option>Popularité</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nouveautés</option></select></div>
+        <div class="widget" style="border:0"><h3>Promotion</h3><label><input type="checkbox"> En promo</label></div>
       </aside>
       <div>
-        <div class="shop-bar"><button class="btn btn--ghost filter-toggle" style="padding:8px 16px">Filtres</button><span>Affichage de 1–${list.length} sur ${list.length} résultats</span>
-          <select class="select"><option>Tri par défaut</option><option>Tri par popularité</option><option>Tri par prix croissant</option><option>Tri par prix décroissant</option><option>Les plus récents</option></select></div>
+        <div class="shop-bar"><button class="btn btn--ghost filter-toggle" style="padding:8px 16px">Filtres</button><span>Affichage de 1–${list.length} sur ${list.length} résultats</span></div>
         ${list.length ? `<div class="products">${list.map(card).join("")}</div>` : `<p class="empty">Aucun produit ne correspond à votre recherche.</p>`}
         ${list.length > 2 ? `<nav class="pagination"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">→</a></nav>` : ""}
       </div>
-    </div>
-    ${reassuranceBand}`;
+    </div>`;
     document.querySelector(".filter-toggle").onclick = () => document.querySelector(".sidebar").classList.toggle("is-open");
-    document.querySelector(".shop-bar .select").onchange = e => {
+    const draw = () => (document.querySelector(".shop .products").innerHTML = list.map(card).join(""));
+    document.querySelectorAll("[data-cat]").forEach(cb => cb.onchange = () => {
+      const on = [...document.querySelectorAll("[data-cat]:checked")].map(x => x.dataset.cat);
+      list = PRODUCTS.filter(p => (!on.length || p.cats.some(k => on.includes(k))) && (!q || p.name.toLowerCase().includes(q))); draw();
+      document.querySelector(".shop-bar span").textContent = `Affichage de 1–${list.length} sur ${list.length} résultats`;
+    });
+    document.querySelector(".price-range").oninput = e => { document.querySelectorAll(".price-inputs input")[1].value = e.target.value; };
+    document.querySelector(".sort").onchange = e => {
       const v = e.target.selectedIndex;
       if (v === 2) list.sort((a, b) => a.price - b.price); else if (v === 3) list.sort((a, b) => b.price - a.price);
       document.querySelector(".shop .products").innerHTML = list.map(card).join("");
@@ -251,12 +280,11 @@
     const cat = CATS[p.cats[0]];
     document.title = p.name + " | Formes Énergétiques";
     const gallery = [p.img, ...PRODUCTS.filter(x => x !== p && x.cats.includes(p.cats[0])).slice(0, 3).map(x => x.img)];
-    const attrHtml = p.attrs.map(k => {
+    const attrHtml = `<table class="variations-table">${p.attrs.map(k => {
       const a = ATTR[k];
-      if (a.type === "swatch") return `<div class="variation" data-attr="${a.label}"><span class="variation__label">${a.label}<em>${a.values[0][0]}</em></span><div class="swatches">${a.values.map((v, i) => `<button type="button" class="swatch ${i ? "" : "is-active"}" title="${v[0]}" data-v="${v[0]}" style="background:${v[1]}"></button>`).join("")}</div></div>`;
-      if (a.type === "date") return `<div class="variation" data-attr="${a.label}"><span class="variation__label">${a.label}</span><div class="chips">${a.values.map((v, i) => `<button type="button" class="chip ${i ? "" : "is-active"}" data-v="${v[0]}">${v[0]}<small>${v[1]}</small></button>`).join("")}</div></div>`;
-      return `<div class="variation" data-attr="${a.label}"><span class="variation__label">${a.label}<em>${a.values[0]}</em></span><div class="chips">${a.values.map((v, i) => `<button type="button" class="chip ${i ? "" : "is-active"}" data-v="${v}">${v}</button>`).join("")}</div></div>`;
-    }).join("");
+      const opts = a.values.map(v => Array.isArray(v) ? (a.type === "date" ? [v[0], v[0] + " — " + v[1]] : [v[0], v[0]]) : [v, v]);
+      return `<tr class="variation" data-attr="${a.label}"><th><label>${a.label}</label></th><td>${a.type === "swatch" ? `<span class="dot"></span>` : ""}<select class="select"><option value="">Choisir une option</option>${opts.map(o => `<option value="${o[0]}" data-color="${(a.values.find(v => Array.isArray(v) && v[0] === o[0]) || [])[1] || ""}">${o[1]}</option>`).join("")}</select></td></tr>`;
+    }).join("")}</table><a href="#" class="reset-variations">Effacer</a>`;
     const specs = [["Référence", p.slug.toUpperCase().slice(0, 12)], ["Catégorie", p.cats.map(k => CATS[k].name).join(", ")], ...(p.stage ? [["Durée", "2 jours (14 h)"], ["Lieu", "Lorem ipsum, Gard"], ["Niveau", "Tous niveaux"]] : [["Matière", "Laiton massif usiné"], ["Dimensions", "Lorem ipsum"], ["Poids", "Lorem ipsum"], ["Fabrication", "France, par nos soins"]]), ...p.attrs.map(k => ["Déclinaison", ATTR[k].label])];
     const related = PRODUCTS.filter(x => x !== p && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
 
@@ -271,12 +299,13 @@
         <div class="eyebrow">${cat.name}</div>
         <h1>${p.name}</h1>
         <div class="price">${euro(p.price)} <small>TTC</small></div>
+        <ul class="bullets">${(p.stage ? ["Durée : 2 jours (14 h)", "Lieu : Lorem ipsum, Gard", "Niveau : tous niveaux", "Support de cours inclus"] : ["Matière : laiton massif usiné", "Dimensions : lorem ipsum", "Fabriqué en France par nos soins", "Livré dans son écrin"]).map(b => `<li>${b}</li>`).join("")}</ul>
         <p class="lead">${LOREM}</p>
         <div class="stock">${p.stage ? "Places disponibles" : "En stock – expédié sous 48 h"}</div>
         ${p.attrs.length ? `<div class="variations">${attrHtml}</div>` : ""}
         <div class="buy">
           <div class="qty"><button type="button" data-q="-1">−</button><input value="1" aria-label="Quantité"><button type="button" data-q="1">+</button></div>
-          <button class="btn btn--dark add">${p.stage ? "Réserver ma place" : "Ajouter au panier"}</button>
+          <button class="btn btn--dark add" ${p.attrs.length ? "disabled" : ""}>${p.stage ? "Réserver ma place" : "Ajouter au panier"}</button>
         </div>
         <button class="paypal-btn" type="button">Payer avec <b>Pay<span>Pal</span></b></button>
         <div class="mini-reas">${REAS.map(r => `<div>${r[0]}${r[1]}</div>`).join("")}</div>
@@ -307,10 +336,10 @@
       document.querySelector(".gallery__main img").src = b.dataset.src;
       document.querySelectorAll(".gallery__thumbs button").forEach(x => x.classList.toggle("is-active", x === b));
     });
-    document.querySelectorAll(".variation").forEach(v => v.querySelectorAll(".swatch,.chip").forEach(b => b.onclick = () => {
-      v.querySelectorAll(".swatch,.chip").forEach(x => x.classList.toggle("is-active", x === b));
-      const em = v.querySelector("em"); if (em) em.textContent = b.dataset.v;
-    }));
+    const addBtn = document.querySelector(".add"), sels = [...document.querySelectorAll(".variation select")];
+    const check = () => { addBtn.disabled = sels.some(s => !s.value); document.querySelector(".reset-variations")?.classList.toggle("is-on", sels.some(s => s.value)); };
+    sels.forEach(s => s.onchange = () => { const d = s.parentNode.querySelector(".dot"); if (d) d.style.background = s.selectedOptions[0].dataset.color || "transparent"; check(); });
+    const rv = document.querySelector(".reset-variations"); if (rv) rv.onclick = e => { e.preventDefault(); sels.forEach(s => { s.value = ""; s.onchange(); }); };
     const qi = document.querySelector(".qty input");
     document.querySelectorAll(".qty button").forEach(b => b.onclick = () => (qi.value = Math.max(1, (+qi.value || 1) + +b.dataset.q)));
     document.querySelectorAll(".tabs__nav button").forEach(b => b.onclick = () => {
@@ -318,7 +347,7 @@
       document.querySelectorAll(".tabs__panel").forEach((x, i) => x.classList.toggle("is-active", i === +b.dataset.tab));
     });
     document.querySelector(".add").onclick = () => {
-      const opts = {}; document.querySelectorAll(".variation").forEach(v => (opts[v.dataset.attr] = v.querySelector(".is-active").dataset.v));
+      const opts = {}; document.querySelectorAll(".variation").forEach(v => (opts[v.dataset.attr] = v.querySelector("select").value));
       addToCart(p.slug, Math.max(1, +qi.value || 1), opts);
     };
     document.querySelector(".paypal-btn").onclick = () => toast("Démo : redirection vers PayPal dans la version WooCommerce.");
@@ -352,7 +381,7 @@
           <button class="paypal-btn" style="margin-top:10px">Payer avec <b>Pay<span>Pal</span></b></button>
           <p class="muted" style="font-size:.78rem;margin-top:14px;text-align:center">${I.lock.replace("<svg", '<svg width="13" height="13" style="display:inline;vertical-align:-2px"')} Paiement sécurisé · livraison offerte dès 150 €</p>
         </aside></div>` : `<div class="wrap empty"><h2>Votre panier est vide</h2><p class="muted">${LOREM.slice(0, 80)}…</p><a class="btn btn--primary" href="categorie.html">Retour à la boutique</a></div>`}
-      ${reassuranceBand}`;
+`;
       document.querySelectorAll("[data-q][data-i]").forEach(b => b.onclick = () => { const c = store.get(); c[b.dataset.i].qty = Math.max(1, c[b.dataset.i].qty + +b.dataset.q); store.set(c); draw(); });
       document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const c = store.get(); c.splice(b.dataset.rm, 1); store.set(c); draw(); });
     };
