@@ -453,3 +453,6 @@ p{margin:0 0 1em}
 .tabs__panel{margin:0 auto;padding-top:26px;border-top:1px solid var(--line)}
 .tabs__panel h3{margin-top:1.2em}
 @media (max-width:560px){.tabs__nav button{padding:10px 14px;font-size:.8rem}.tabs__nav button+button:before{display:none}}
+
+/* Bouton turquoise du pied de page : le texte reste foncé au survol */
+.footer a.btn--primary:hover{color:#123332}
