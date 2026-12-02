@@ -260,7 +260,7 @@
       const opts = a.values.map(v => Array.isArray(v) ? (a.type === "date" ? [v[0], v[0] + " — " + v[1]] : [v[0], v[0]]) : [v, v]);
       return `<tr class="variation" data-attr="${a.label}"><th><label>${a.label}</label></th><td>${a.type === "swatch" ? `<span class="dot"></span>` : ""}<select class="select"><option value="">Choisir une option</option>${opts.map(o => `<option value="${o[0]}" data-color="${(a.values.find(v => Array.isArray(v) && v[0] === o[0]) || [])[1] || ""}">${o[1]}</option>`).join("")}</select></td></tr>`;
     }).join("")}</table><a href="#" class="reset-variations">Effacer</a>`;
-    const specs = [["Référence", p.slug.toUpperCase().slice(0, 12)], ["Catégorie", p.cats.map(k => CATS[k].name).join(", ")], ...(p.stage ? [["Durée", "2 jours (14 h)"], ["Lieu", "Lorem ipsum, Gard"], ["Niveau", "Tous niveaux"]] : [["Matière", "Laiton massif usiné"], ["Dimensions", "Lorem ipsum"], ["Poids", "Lorem ipsum"], ["Fabrication", "France, par nos soins"]]), ...p.attrs.map(k => ["Déclinaison", ATTR[k].label])];
+    const specs = [["Référence", p.slug.toUpperCase().slice(0, 12)], ["Catégorie", p.cats.map(k => CATS[k].name).join(", ")], ...(p.stage ? [["Durée", "2 jours (14 h)"], ["Lieu", "Lorem ipsum, Gard"], ["Niveau", "Tous niveaux"]] : [["Matière", "Laiton massif usiné"], ["Dimensions", "Lorem ipsum"], ["Poids", "Lorem ipsum"], ["Fabrication", "France, par nos soins"]]), ...p.attrs.map(k => [ATTR[k].label, ATTR[k].values.map(v => Array.isArray(v) ? v[0] : v).join(", ")])];
     const related = PRODUCTS.filter(x => x !== p && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
 
     document.getElementById("main").innerHTML = `
@@ -290,16 +290,10 @@
 
     <div class="wrap tabs">
       <div class="tabs__nav" role="tablist">
-        ${["Caractéristiques & déclinaisons", "Utilisation", "Précautions", "Transporteurs", "Paiements"].map((t, i) => `<button class="${i ? "" : "is-active"}" data-tab="${i}">${t}</button>`).join("")}
+        ${["Description", "Informations complémentaires"].map((t, i) => `<button class="${i ? "" : "is-active"}" data-tab="${i}">${t}</button>`).join("")}
       </div>
-      <div class="tabs__panel is-active"><p>${LOREM}</p><table class="spec">${specs.map(s => `<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join("")}</table></div>
-      <div class="tabs__panel"><h3>Comment l'utiliser ?</h3><p>${LOREM}</p><p>${LOREM2}</p></div>
-      <div class="tabs__panel"><div class="alert"><strong>Précaution d'emploi.</strong> ${LOREM.slice(0, 140)}…</div><p>${LOREM2}</p></div>
-      <div class="tabs__panel"><p>${LOREM.slice(0, 120)}…</p><div class="carriers">
-        <div class="carrier"><strong>Colissimo suivi</strong><span class="muted">48 h – 72 h · à partir de 6,90 €</span></div>
-        <div class="carrier"><strong>Mondial Relay</strong><span class="muted">3 – 5 jours · à partir de 4,90 €</span></div>
-        <div class="carrier"><strong>Retrait sur place</strong><span class="muted">Sur rendez-vous · gratuit</span></div></div></div>
-      <div class="tabs__panel"><p>Paiement 100 % sécurisé. ${LOREM.slice(0, 110)}…</p><div class="pay-logos"><span>Stripe</span><span>PayPal</span></div></div>
+      <div class="tabs__panel is-active"><p>${LOREM}</p><p>${LOREM2}</p><h3>Utilisation</h3><p>${LOREM}</p><h3>Précautions</h3><p>${LOREM.slice(0, 140)}…</p></div>
+      <div class="tabs__panel"><table class="spec">${specs.map(s => `<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join("")}</table></div>
     </div>
 
     <section class="section"><div class="wrap">

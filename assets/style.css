@@ -444,3 +444,12 @@ p{margin:0 0 1em}
 .footer__reas .wrap{grid-template-columns:repeat(4,1fr)}
 .mini-reas{grid-template-columns:repeat(4,1fr)}
 @media (max-width:860px){.footer__reas .wrap,.mini-reas{grid-template-columns:repeat(2,1fr);row-gap:26px}}
+
+/* Onglets produit façon kiofre : Description | Informations complémentaires */
+.tabs__nav{overflow:visible;flex-wrap:wrap;gap:0;justify-content:center;border-bottom:0}
+.tabs__nav button{font-size:.9rem;letter-spacing:.08em;padding:14px 26px;border-bottom:0;position:relative}
+.tabs__nav button+button:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1.5px;background:var(--ink)}
+.tabs__nav button.is-active{color:var(--teal-dark)}
+.tabs__panel{margin:0 auto;padding-top:26px;border-top:1px solid var(--line)}
+.tabs__panel h3{margin-top:1.2em}
+@media (max-width:560px){.tabs__nav button{padding:10px 14px;font-size:.8rem}.tabs__nav button+button:before{display:none}}
