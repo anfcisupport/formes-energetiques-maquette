@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charte graphique | Formes Énergétiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261207101101">
+<link rel="icon" href="img/logo.png">
+<style>
+  .ch-hero{background:var(--ink);color:#fff;padding:56px 0}
+  .ch-hero h1{margin:.2em 0 .3em}
+  .ch-hero p{color:#cfd3d6;max-width:720px;margin:0}
+  .ch-hero .eyebrow{color:var(--teal)}
+  .ch-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .ch-toc a{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:.8rem;color:#fff}
+  .ch-toc a:hover{border-color:var(--teal);color:var(--teal)}
+  .ch{padding:64px 0;border-bottom:1px solid var(--line)}
+  .ch h2{margin-bottom:.2em}
+  .ch .intro{color:#555b63;max-width:760px;margin-bottom:30px}
+  .ch h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:34px 0 14px}
+  .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .sw{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .sw__c{height:92px;border-bottom:1px solid var(--line)}
+  .sw__t{padding:12px 14px;font-size:.82rem;line-height:1.45}
+  .sw__t strong{display:block;font-size:.9rem}
+  .sw__t code{font-size:.78rem;background:var(--bg-soft);padding:1px 6px;border-radius:4px}
+  .sw__t span{color:var(--grey);display:block;margin-top:4px}
+  .ch table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .ch th,.ch td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .ch thead th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);background:var(--bg-soft)}
+  .ch td code,.ch li code,.ch p code{font-size:.8rem;background:var(--bg-soft);padding:1px 6px;border-radius:4px}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  .tbl table{min-width:640px}
+  .tbl tr:last-child td{border-bottom:0}
+  .font-card{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .font-card>div{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .font-card .big{font-size:3.2rem;line-height:1;margin:10px 0 12px}
+  .demo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .demo--dark{background:#23272d;border-color:#23272d}
+  .radius-row{display:flex;flex-wrap:wrap;gap:18px}
+  .radius-row div{width:120px;height:86px;background:var(--teal-soft);border:1.5px solid var(--teal-dark);display:grid;place-items:center;font-size:.78rem;text-align:center}
+  .shadow-row{display:flex;flex-wrap:wrap;gap:26px}
+  .shadow-row div{width:190px;height:110px;background:#fff;border-radius:14px;display:grid;place-items:center;font-size:.78rem;text-align:center;padding:10px}
+  pre.code{background:#1d2026;color:#e6e6e6;border-radius:var(--radius);padding:22px;overflow-x:auto;font-size:.8rem;line-height:1.6}
+  .note{border-left:3px solid var(--teal);background:var(--teal-soft);padding:14px 18px;border-radius:0 8px 8px 0;font-size:.9rem;margin-top:18px}
+  .grad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .grad{border-radius:14px;height:110px;color:#fff;padding:14px;font-size:.78rem;display:flex;flex-direction:column;justify-content:flex-end}
+  .ch ul{padding-left:18px}
+  .ch li{margin:4px 0}
+  @media (max-width:860px){.font-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="charte">
+<div id="site-header"></div>
+<main id="main">
+
+<section class="ch-hero"><div class="wrap">
+  <div class="eyebrow">Pour l'intégrateur · WooCommerce</div>
+  <h1>Charte graphique</h1>
+  <p>Toutes les valeurs utilisées dans la maquette : couleurs, polices, tailles, espacements, rayons, ombres et composants. Les textes du site sont provisoires (lorem ipsum) ; seuls les réglages ci-dessous font foi. La structure boutique reprend celle de kiofre.com (Divi + WooCommerce).</p>
+  <div class="ch-toc">
+    <a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#grille">Grille & espacements</a><a href="#formes">Rayons & ombres</a><a href="#composants">Composants</a><a href="#responsive">Points de rupture</a><a href="#woo">WooCommerce</a><a href="#code">Variables CSS</a>
+  </div>
+</div></section>
+
+<!-- COULEURS -->
+<section class="ch" id="couleurs"><div class="wrap">
+  <div class="eyebrow">01</div><h2>Couleurs</h2>
+  <p class="intro">Le turquoise et le gris foncé viennent du site actuel et sont imposés. Les autres teintes en découlent.</p>
+
+  <h3>Couleurs de marque</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="sw__c" style="background:#57cfca"></div><div class="sw__t"><strong>Turquoise</strong><code>#57CFCA</code> · <code>--teal</code><span>Boutons principaux, puces, soulignés, icônes sur fond sombre. Jamais pour du texte sur fond blanc.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#45bdb8"></div><div class="sw__t"><strong>Turquoise survol</strong><code>#45BDB8</code><span>Fond des boutons turquoise au survol.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#2c8f8a"></div><div class="sw__t"><strong>Turquoise foncé</strong><code>#2C8F8A</code> · <code>--teal-dark</code><span>Liens, prix, sur-titres, menu actif, icônes sur fond clair.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#e8f8f7"></div><div class="sw__t"><strong>Turquoise très clair</strong><code>#E8F8F7</code> · <code>--teal-soft</code><span>Fonds d'encadrés, pastilles d'icônes, option sélectionnée.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#123332"></div><div class="sw__t"><strong>Texte sur turquoise</strong><code>#123332</code><span>Texte des boutons turquoise et pastilles du panier.</span></div></div>
+  </div>
+
+  <h3>Neutres</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="sw__c" style="background:#363a42"></div><div class="sw__t"><strong>Gris foncé (encre)</strong><code>#363A42</code> · <code>--ink</code><span>Texte courant, titres, barre du haut, bouton « Ajouter au panier ».</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#22252b"></div><div class="sw__t"><strong>Encre survol</strong><code>#22252B</code><span>Bouton foncé au survol.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#23272d"></div><div class="sw__t"><strong>Fond pied de page</strong><code>#23272D</code><span>Pied de page. Texte <code>#B9BEC4</code>, titres blancs.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#555b63"></div><div class="sw__t"><strong>Texte secondaire</strong><code>#555B63</code><span>Paragraphes d'introduction, textes SEO.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#7a7a7a"></div><div class="sw__t"><strong>Gris</strong><code>#7A7A7A</code> · <code>--grey</code><span>Mentions, fil d'Ariane, « à partir de ».</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#e6e6e6"></div><div class="sw__t"><strong>Filets</strong><code>#E6E6E6</code> · <code>--line</code><span>Bordures, séparateurs, champs.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#f6f6f6"></div><div class="sw__t"><strong>Fond clair</strong><code>#F6F6F6</code> · <code>--bg-soft</code><span>Sections alternées, bandeaux de titre de page, fonds d'images produit.</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#ffffff"></div><div class="sw__t"><strong>Blanc</strong><code>#FFFFFF</code><span>Fond principal.</span></div></div>
+  </div>
+
+  <h3>États et paiement</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="sw__c" style="background:#4cbb6c"></div><div class="sw__t"><strong>En stock</strong><code>#4CBB6C</code> · <code>--ok</code><span>Pastille et texte « En stock ».</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#ff4c4c"></div><div class="sw__t"><strong>Promo / erreur</strong><code>#FF4C4C</code> · <code>--sale</code><span>Prix barrés, messages d'erreur (couleur reprise du site actuel).</span></div></div>
+    <div class="sw"><div class="sw__c" style="background:#ffc439"></div><div class="sw__t"><strong>Bouton PayPal</strong><code>#FFC439</code><span>Fourni par l'extension PayPal, ne pas restyler.</span></div></div>
+  </div>
+
+  <h3>Dégradés des 4 cards de l'accueil</h3>
+  <div class="grad-grid">
+    <div class="grad" style="background:radial-gradient(circle at 78% 50%,rgba(201,165,74,.35),transparent 50%),linear-gradient(120deg,#1b1a17,#3a3226)"><strong>Djed</strong>#1B1A17 → #3A3226 · halo or rgba(201,165,74,.35)</div>
+    <div class="grad" style="background:radial-gradient(circle at 78% 50%,rgba(87,207,202,.35),transparent 50%),linear-gradient(120deg,#0f1d24,#173a40)"><strong>DodéCône</strong>#0F1D24 → #173A40 · halo turquoise .35</div>
+    <div class="grad" style="background:radial-gradient(circle at 78% 50%,rgba(87,207,202,.3),transparent 50%),linear-gradient(120deg,#22262c,#363a42)"><strong>Solides de Platon</strong>#22262C → #363A42 · halo turquoise .30</div>
+    <div class="grad" style="background:radial-gradient(circle at 78% 50%,rgba(255,255,255,.18),transparent 50%),linear-gradient(120deg,#123332,#2c8f8a)"><strong>Stages</strong>#123332 → #2C8F8A · halo blanc .18</div>
+  </div>
+  <p class="muted" style="font-size:.85rem;margin-top:12px">Dégradé linéaire à 120°, halo radial centré à 78 % / 50 % derrière la photo ronde. Le bandeau final de la page Djed utilise le même dégradé que la card Stages.</p>
+
+  <div class="note"><strong>Contrastes (accessibilité).</strong> Le turquoise #57CFCA sur blanc ne fait que 1,9:1 : jamais pour du texte. Le turquoise foncé #2C8F8A fait 3,9:1 sur blanc, il convient pour les textes en gras ou de plus de 18 px. Pour les petits textes (sur-titres, prix, liens), l'intégrateur peut descendre à <code>#267F7A</code> (4,8:1) sans changer le rendu. Le gris #7A7A7A fait 4,3:1, à réserver aux mentions.</div>
+</div></section>
+
+<!-- TYPO -->
+<section class="ch" id="typo"><div class="wrap">
+  <div class="eyebrow">02</div><h2>Typographie</h2>
+  <p class="intro">Deux polices Google Fonts. La police à empattements donne le ton « géométrie sacrée » aux titres ; Montserrat est déjà la police du site actuel.</p>
+  <div class="font-card">
+    <div><div class="eyebrow">Titres</div><div class="big" style="font-family:var(--serif);font-weight:600">Cormorant Garamond</div><p class="muted" style="margin:0">Graisses 500 · 600 (par défaut) · 700<br>Titres H1–H3, nom des produits, citations, chiffres décoratifs.</p></div>
+    <div><div class="eyebrow">Texte</div><div class="big" style="font-family:var(--sans);font-weight:600;font-size:2.4rem">Montserrat</div><p class="muted" style="margin:0">Graisses 400 · 500 · 600 · 700<br>Texte courant, menus, boutons, prix, formulaires.</p></div>
+  </div>
+  <p style="margin-top:18px;font-size:.85rem">Chargement : <code>https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap</code> (à héberger en local dans WordPress de préférence).</p>
+
+  <h3>Échelle</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Élément</th><th>Police</th><th>Taille</th><th>Graisse / style</th><th>Aperçu</th></tr></thead>
+    <tbody>
+      <tr><td>Base du site</td><td>Montserrat</td><td>15 px, interligne 1,65</td><td>400, couleur #363A42</td><td>Lorem ipsum dolor sit amet</td></tr>
+      <tr><td>H1</td><td>Cormorant</td><td>32 → 48 px (<code>clamp(2rem,4vw,3rem)</code>)</td><td>600, interligne 1,15</td><td style="font-family:var(--serif);font-size:1.8rem;font-weight:600">Solides de Platon</td></tr>
+      <tr><td>H1 fiche produit</td><td>Cormorant</td><td>32 → 43 px</td><td>600</td><td style="font-family:var(--serif);font-size:1.6rem;font-weight:600">Pilier DJED T16</td></tr>
+      <tr><td>H1 page éditoriale</td><td>Cormorant</td><td>38 → 64 px</td><td>600</td><td style="font-family:var(--serif);font-size:1.8rem;font-weight:600">Le Djed</td></tr>
+      <tr><td>H2</td><td>Cormorant</td><td>27 → 38 px (<code>clamp(1.7rem,3vw,2.4rem)</code>)</td><td>600</td><td style="font-family:var(--serif);font-size:1.5rem;font-weight:600">Produits populaires</td></tr>
+      <tr><td>H3</td><td>Cormorant</td><td>21,6 px</td><td>600</td><td style="font-family:var(--serif);font-size:1.35rem;font-weight:600">Utilisation</td></tr>
+      <tr><td>Nom produit (carte)</td><td>Cormorant</td><td>20 px (17 px mobile)</td><td>600</td><td style="font-family:var(--serif);font-size:1.25rem;font-weight:600">DodéCône T120</td></tr>
+      <tr><td>Sur-titre</td><td>Montserrat</td><td>11,5 px</td><td>600, MAJUSCULES, espacement 0,22 em, turquoise foncé</td><td><span class="eyebrow">La boutique</span></td></tr>
+      <tr><td>Menu principal</td><td>Montserrat</td><td>12,5 px</td><td>600, MAJUSCULES, espacement 0,10 em</td><td style="font-weight:600;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase">Solides de Platon</td></tr>
+      <tr><td>Barre du haut</td><td>Montserrat</td><td>12,5 px</td><td>400, #D9DCDF sur #363A42</td><td style="font-size:.78rem">Mon compte · Panier</td></tr>
+      <tr><td>Bouton</td><td>Montserrat</td><td>14 px</td><td>600, espacement 0,04 em</td><td><span class="btn btn--primary" style="padding:8px 18px">Voir les dates</span></td></tr>
+      <tr><td>Prix</td><td>Montserrat</td><td>15 px (carte) · 25,6 px (fiche)</td><td>700, turquoise foncé ; « à partir de » en 500 gris</td><td class="price"><small>à partir de </small>140,00 €</td></tr>
+      <tr><td>Petits textes</td><td>Montserrat</td><td>12,5–13,5 px</td><td>400, gris</td><td class="muted" style="font-size:.82rem">Accueil / Djed / Pilier</td></tr>
+      <tr><td>Titres du pied de page</td><td>Montserrat</td><td>11,8 px</td><td>700, MAJUSCULES, espacement 0,18 em, blanc</td><td style="background:#23272d;color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Informations</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- GRILLE -->
+<section class="ch" id="grille"><div class="wrap">
+  <div class="eyebrow">03</div><h2>Grille & espacements</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Réglage</th><th>Valeur</th></tr></thead>
+    <tbody>
+      <tr><td>Largeur du contenu</td><td>1 240 px max, centré, marges latérales 20 px (16 px sous 560 px)</td></tr>
+      <tr><td>Espace vertical des sections</td><td>72 px en haut et en bas (52 px sous 860 px)</td></tr>
+      <tr><td>Titre de section → contenu</td><td>32 px</td></tr>
+      <tr><td>En-tête</td><td>84 px de haut, collant en haut de page, fond blanc à 96 % + flou, filet bas #E6E6E6. Logo 52 px de haut (42 px mobile)</td></tr>
+      <tr><td>Barre du haut</td><td>38 px, fond #363A42</td></tr>
+      <tr><td>Cards de l'accueil</td><td>Grille 2 × 2, écart 20 px, hauteur mini 300 px, marge intérieure 34 px, photo ronde 210 px</td></tr>
+      <tr><td>Grille produits (accueil)</td><td>4 colonnes · 3 sous 1 080 px · 2 sous 860 px ; écart 28 px vertical / 22 px horizontal</td></tr>
+      <tr><td>Page catégorie</td><td>Colonne filtres 250 px + produits sur 4 colonnes (3 puis 2) ; écart 44 px. Filtres masqués derrière un bouton « Filtres » sur mobile</td></tr>
+      <tr><td>Fiche produit</td><td>2 colonnes (galerie 1,05 fr / résumé 1 fr), écart 56 px ; vignettes en 4 colonnes, écart 12 px</td></tr>
+      <tr><td>Panier</td><td>Tableau + bloc totaux 360 px, écart 44 px</td></tr>
+      <tr><td>Pied de page</td><td>4 colonnes (1,2 / 1 / 1 / 1,2), écart 34 px ; 2 colonnes sur tablette et mobile</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- FORMES -->
+<section class="ch" id="formes"><div class="wrap">
+  <div class="eyebrow">04</div><h2>Rayons & ombres</h2>
+  <h3>Arrondis</h3>
+  <div class="radius-row">
+    <div style="border-radius:999px">999 px<br>boutons, recherche</div>
+    <div style="border-radius:14px">14 px<br>cards, photos éditoriales</div>
+    <div style="border-radius:10px">10 px<br>images produit, encadrés</div>
+    <div style="border-radius:8px">8 px<br>champs, vignettes</div>
+    <div style="border-radius:50%;width:86px">50 %<br>icônes</div>
+  </div>
+  <h3>Ombres</h3>
+  <div class="shadow-row">
+    <div style="box-shadow:0 18px 40px rgba(0,0,0,.18)">Survol des cards<br><code>0 18px 40px rgba(0,0,0,.18)</code></div>
+    <div style="box-shadow:0 8px 24px rgba(0,0,0,.2)">Bouton panier flottant<br><code>0 8px 24px rgba(0,0,0,.2)</code></div>
+    <div style="box-shadow:-10px 0 30px rgba(0,0,0,.15)">Panier latéral<br><code>-10px 0 30px rgba(0,0,0,.15)</code></div>
+  </div>
+  <p class="muted" style="font-size:.85rem;margin-top:16px">Animations : transitions de 0,2 à 0,35 s. Survol des cards : montée de 3 px. Zoom des images au survol : 1,05–1,06 sur 0,5 s.</p>
+</div></section>
+
+<!-- COMPOSANTS -->
+<section class="ch" id="composants"><div class="wrap">
+  <div class="eyebrow">05</div><h2>Composants</h2>
+  <h3>Boutons</h3>
+  <div class="demo">
+    <span class="btn btn--primary">Principal (turquoise)</span>
+    <span class="btn btn--dark">Ajouter au panier</span>
+    <span class="btn btn--ghost">Secondaire (contour)</span>
+    <button class="btn btn--dark" disabled>Désactivé (45 %)</button>
+  </div>
+  <p class="muted" style="font-size:.85rem;margin-top:10px">Marge intérieure 13 × 26 px, pilule 999 px. Principal : fond #57CFCA, texte #123332, survol #45BDB8. Foncé : fond #363A42, texte blanc, survol #22252B. Le bouton « Ajouter au panier » reste désactivé tant qu'une déclinaison n'est pas choisie (comportement WooCommerce par défaut).</p>
+
+  <h3>Badges</h3>
+  <div class="demo"><span class="badge" style="position:static;box-shadow:0 0 0 1px var(--line)">Best-seller</span><span class="badge badge--teal" style="position:static">Nouveau</span><span class="badge badge--teal" style="position:static">Stage</span></div>
+  <p class="muted" style="font-size:.85rem;margin-top:10px">11 px, 700, MAJUSCULES, espacement 0,12 em, pilule, en haut à gauche de la photo (12 px du bord).</p>
+
+  <h3>Réassurance (pied de page et fiche produit)</h3>
+  <div class="demo" style="justify-content:space-around;text-align:center">
+    <div>Icône trait 34 px, #2C8F8A<br><strong>Produits 100 % français</strong><br><span class="muted">Réalisés par nos soins</span></div>
+    <div><strong>Service client en ligne</strong><br><span class="muted">06 82 89 38 29</span></div>
+    <div><strong>Paiements 100 % sécurisés</strong><br><span class="muted">Stripe &amp; PayPal</span></div>
+    <div><strong>Livraison rapide</strong><br><span class="muted">Et suivi de colis</span></div>
+  </div>
+
+  <h3>Icônes</h3>
+  <p>Icônes au trait (épaisseur 1,8, angles arrondis), même famille que <strong>Lucide</strong> (lucide.dev) : bouclier-coche, bulle, cadenas, camion, sac, utilisateur, loupe, téléphone. Couleur héritée du texte.</p>
+
+  <h3>Autres éléments</h3>
+  <ul>
+    <li><strong>Champs</strong> : bordure 1 px #E6E6E6, rayon 8 px, marge 11 × 14 px ; au focus, contour 2 px #57CFCA. Recherche : pilule, fond #F6F6F6.</li>
+    <li><strong>Déclinaisons</strong> : listes déroulantes « Choisir une option » (WooCommerce par défaut) dans un tableau libellé / liste ; pastille de couleur 22 px à côté pour les couleurs ; lien « Effacer ».</li>
+    <li><strong>Onglets produit</strong> : Description | Informations complémentaires, centrés, MAJUSCULES 14 px, séparés par un trait 1,5 px ; actif en turquoise foncé.</li>
+    <li><strong>Panier latéral</strong> : 400 px de large depuis la droite, barre « Plus que X € pour la livraison offerte » (fond #E8F8F7, jauge #2C8F8A), boutons Voir le panier / Commander / PayPal. Bouton rond flottant 56 px en bas à droite.</li>
+    <li><strong>Filtres catégorie</strong> : Prix (curseur + min/max), Catégorie (cases), Trier par, Promotion — titres en MAJUSCULES 12,5 px espacés.</li>
+    <li><strong>Encadré</strong> : filet gauche 3 px turquoise, fond #E8F8F7, rayon 0 8 8 0.</li>
+  </ul>
+</div></section>
+
+<!-- RESPONSIVE -->
+<section class="ch" id="responsive"><div class="wrap">
+  <div class="eyebrow">06</div><h2>Points de rupture</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Largeur</th><th>Changements</th></tr></thead>
+    <tbody>
+      <tr><td>≥ 1 180 px</td><td>En-tête sur une ligne : logo · menu · recherche</td></tr>
+      <tr><td>861 – 1 179 px</td><td>En-tête sur deux lignes : logo + recherche, puis menu centré dessous</td></tr>
+      <tr><td>≤ 1 080 px</td><td>Produits sur 3 colonnes ; accroche de la barre du haut masquée</td></tr>
+      <tr><td>≤ 860 px</td><td>Menu burger ; cards de l'accueil l'une sous l'autre ; produits sur 2 colonnes ; fiche produit, panier et compte sur une colonne ; réassurance en 2 × 2 ; téléphone de la barre du haut masqué</td></tr>
+      <tr><td>≤ 560 px</td><td>Marges 16 px ; pied de page sur 2 colonnes (bloc logo pleine largeur)</td></tr>
+      <tr><td>≤ 480 px</td><td>Cards de l'accueil : photo ronde 130 px au-dessus du texte</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- WOO -->
+<section class="ch" id="woo"><div class="wrap">
+  <div class="eyebrow">07</div><h2>Côté WooCommerce</h2>
+  <ul>
+    <li><strong>Base</strong> : même socle que kiofre.com (Divi + WooCommerce, panier latéral type « Side Cart WooCommerce », filtres en colonne gauche).</li>
+    <li><strong>Couleurs globales Divi</strong> : déclarer #57CFCA, #2C8F8A, #363A42, #F6F6F6, #E8F8F7, #23272D comme couleurs globales.</li>
+    <li><strong>Menu principal</strong> : Ondes &amp; bien-être · Géobioharmonie · Djed · Solides de Platon · Stages + recherche. Barre du haut : Mon compte · Panier.</li>
+    <li><strong>Attributs produits</strong> : Couleur cordelette, Couleur cordelette 2, Longueur, Couleur dodé, Couleur repère nord, Dates de stage (SDP 1, SDP 2, Djed 1, Djed 2).</li>
+    <li><strong>Paiements</strong> : Stripe et PayPal. <strong>Pied de page</strong> : coordonnées sous le logo · Catégories · Informations (dont « Paiements sécurisés ») · À propos.</li>
+    <li><strong>Pages de référence</strong> : <a href="index.html" style="color:var(--teal-dark)">accueil</a>, <a href="categorie.html?c=djed" style="color:var(--teal-dark)">catégorie</a>, <a href="produit.html?p=pendentif-djed-t369" style="color:var(--teal-dark)">fiche produit</a>, <a href="panier.html" style="color:var(--teal-dark)">panier</a>, <a href="mon-compte.html" style="color:var(--teal-dark)">mon compte</a>, <a href="a-propos-djed.html" style="color:var(--teal-dark)">page éditoriale</a>.</li>
+  </ul>
+</div></section>
+
+<!-- CODE -->
+<section class="ch" id="code" style="border-bottom:0"><div class="wrap">
+  <div class="eyebrow">08</div><h2>Variables CSS à copier</h2>
+  <pre class="code">:root{
+  /* Marque */
+  --fe-teal:#57CFCA;        /* turquoise principal (fonds, boutons) */
+  --fe-teal-hover:#45BDB8;  /* survol bouton turquoise */
+  --fe-teal-dark:#2C8F8A;   /* liens, prix, sur-titres */
+  --fe-teal-soft:#E8F8F7;   /* fonds d'encadrés, pastilles */
+  --fe-on-teal:#123332;     /* texte sur turquoise */
+
+  /* Neutres */
+  --fe-ink:#363A42;         /* texte, titres, barre du haut */
+  --fe-ink-hover:#22252B;
+  --fe-footer:#23272D;      /* fond pied de page */
+  --fe-footer-text:#B9BEC4;
+  --fe-text-2:#555B63;      /* texte secondaire */
+  --fe-grey:#7A7A7A;        /* mentions */
+  --fe-line:#E6E6E6;        /* filets, bordures */
+  --fe-bg-soft:#F6F6F6;     /* sections alternées */
+  --fe-white:#FFFFFF;
+
+  /* États */
+  --fe-ok:#4CBB6C;
+  --fe-sale:#FF4C4C;
+
+  /* Typo */
+  --fe-serif:"Cormorant Garamond", Georgia, serif;  /* titres, 600 */
+  --fe-sans:"Montserrat", system-ui, sans-serif;     /* texte 400, UI 600 */
+  --fe-fs-base:15px;  --fe-lh-base:1.65;
+  --fe-h1:clamp(2rem,4vw,3rem);
+  --fe-h2:clamp(1.7rem,3vw,2.4rem);
+  --fe-h3:1.35rem;
+
+  /* Mise en page */
+  --fe-container:1240px;  --fe-gutter:20px;
+  --fe-section-y:72px;    /* 52px sous 860px */
+
+  /* Formes */
+  --fe-radius-pill:999px; --fe-radius-card:14px;
+  --fe-radius:10px;       --fe-radius-sm:8px;
+  --fe-shadow-hover:0 18px 40px rgba(0,0,0,.18);
+}</pre>
+  <p class="muted" style="font-size:.85rem">Feuille de style complète de la maquette : <a href="assets/style.css" style="color:var(--teal-dark)">assets/style.css</a>.</p>
+</div></section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js?v=20261207101101"></script>
+</body>
+</html>
