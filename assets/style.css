@@ -456,3 +456,6 @@ p{margin:0 0 1em}
 
 /* Bouton turquoise du pied de page : le texte reste foncé au survol */
 .footer a.btn--primary:hover{color:#123332}
+
+/* Fiche produit sans produits apparentés : espace sous les onglets */
+.wrap.tabs{padding-bottom:72px}
