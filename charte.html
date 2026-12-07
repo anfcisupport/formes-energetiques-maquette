@@ -22,6 +22,11 @@
   .ch h2{margin-bottom:.2em}
   .ch .intro{color:#555b63;max-width:760px;margin-bottom:30px}
   .ch h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:34px 0 14px}
+  .ramp{display:grid;grid-template-columns:repeat(11,1fr);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .ramp__i{padding:46px 8px 12px;font-size:.72rem;line-height:1.35}
+  .ramp__i strong{display:block;font-size:.85rem}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:middle;margin-right:8px;border:1px solid rgba(0,0,0,.08)}
+  @media (max-width:860px){.ramp{grid-template-columns:repeat(4,1fr)}}
   .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
   .sw{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
   .sw__c{height:92px;border-bottom:1px solid var(--line)}
@@ -71,6 +76,15 @@
 <section class="ch" id="couleurs"><div class="wrap">
   <div class="eyebrow">01</div><h2>Couleurs</h2>
   <p class="intro">Le turquoise et le gris foncé viennent du site actuel et sont imposés. Les autres teintes en découlent.</p>
+
+  <h3>Nuancier primaire (primary-50 à 950)</h3>
+  <p style="font-size:.9rem;margin:-4px 0 14px">Gamme construite sur le turquoise du site (teinte 177°), placé en <strong>primary-400</strong>. Les nuances 700 et plus passent le contraste AA sur blanc (4,8:1 pour 700) : elles servent au texte.</p>
+  <div class="ramp"><div class="ramp__i" style="background:#effafa;color:#123332"><strong>50</strong><span>#EFFAFA</span></div><div class="ramp__i" style="background:#dbf5f4;color:#123332"><strong>100</strong><span>#DBF5F4</span></div><div class="ramp__i" style="background:#bbecea;color:#123332"><strong>200</strong><span>#BBECEA</span></div><div class="ramp__i" style="background:#93e1de;color:#123332"><strong>300</strong><span>#93E1DE</span></div><div class="ramp__i" style="background:#57cfca;color:#123332"><strong>400 ★</strong><span>#57CFCA</span></div><div class="ramp__i" style="background:#3cb4af;color:#123332"><strong>500</strong><span>#3CB4AF</span></div><div class="ramp__i" style="background:#2f9894;color:#fff"><strong>600</strong><span>#2F9894</span></div><div class="ramp__i" style="background:#257e7b;color:#fff"><strong>700</strong><span>#257E7B</span></div><div class="ramp__i" style="background:#1f615e;color:#fff"><strong>800</strong><span>#1F615E</span></div><div class="ramp__i" style="background:#184442;color:#fff"><strong>900</strong><span>#184442</span></div><div class="ramp__i" style="background:#102d2c;color:#fff"><strong>950</strong><span>#102D2C</span></div></div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <thead><tr><th>Variable</th><th>Hex</th><th>Usage conseillé</th></tr></thead>
+    <tbody><tr><td><span class="dot" style="background:#effafa"></span><code>--primary-50</code></td><td><code>#EFFAFA</code></td><td>Fonds très légers</td></tr><tr><td><span class="dot" style="background:#dbf5f4"></span><code>--primary-100</code></td><td><code>#DBF5F4</code></td><td>Fonds d'encadrés, pastilles</td></tr><tr><td><span class="dot" style="background:#bbecea"></span><code>--primary-200</code></td><td><code>#BBECEA</code></td><td>Bordures actives, sélection</td></tr><tr><td><span class="dot" style="background:#93e1de"></span><code>--primary-300</code></td><td><code>#93E1DE</code></td><td>Décors, halos</td></tr><tr><td><span class="dot" style="background:#57cfca"></span><code>--primary-400</code></td><td><code>#57CFCA</code></td><td>Couleur de marque · boutons</td></tr><tr><td><span class="dot" style="background:#3cb4af"></span><code>--primary-500</code></td><td><code>#3CB4AF</code></td><td>Survol des boutons</td></tr><tr><td><span class="dot" style="background:#2f9894"></span><code>--primary-600</code></td><td><code>#2F9894</code></td><td>Icônes, filets marqués</td></tr><tr><td><span class="dot" style="background:#257e7b"></span><code>--primary-700</code></td><td><code>#257E7B</code></td><td>Liens, prix, petits textes</td></tr><tr><td><span class="dot" style="background:#1f615e"></span><code>--primary-800</code></td><td><code>#1F615E</code></td><td>Texte sur fond turquoise clair</td></tr><tr><td><span class="dot" style="background:#184442"></span><code>--primary-900</code></td><td><code>#184442</code></td><td>Fonds foncés</td></tr><tr><td><span class="dot" style="background:#102d2c"></span><code>--primary-950</code></td><td><code>#102D2C</code></td><td>Texte sur bouton turquoise, dégradés</td></tr></tbody>
+  </table></div>
+  <p class="muted" style="font-size:.85rem;margin-top:10px">Correspondance avec la maquette : #E8F8F7 ≈ 50/100, #45BDB8 ≈ 500, #2C8F8A ≈ 600/700, #123332 ≈ 950. Pour WooCommerce, on peut passer directement sur la gamme.</p>
 
   <h3>Couleurs de marque</h3>
   <div class="sw-grid">
@@ -256,6 +270,19 @@
 <section class="ch" id="code" style="border-bottom:0"><div class="wrap">
   <div class="eyebrow">08</div><h2>Variables CSS à copier</h2>
   <pre class="code">:root{
+  /* Nuancier primaire */
+  --primary-50:#EFFAFA;
+  --primary-100:#DBF5F4;
+  --primary-200:#BBECEA;
+  --primary-300:#93E1DE;
+  --primary-400:#57CFCA;
+  --primary-500:#3CB4AF;
+  --primary-600:#2F9894;
+  --primary-700:#257E7B;
+  --primary-800:#1F615E;
+  --primary-900:#184442;
+  --primary-950:#102D2C;
+
   /* Marque */
   --fe-teal:#57CFCA;        /* turquoise principal (fonds, boutons) */
   --fe-teal-hover:#45BDB8;  /* survol bouton turquoise */
